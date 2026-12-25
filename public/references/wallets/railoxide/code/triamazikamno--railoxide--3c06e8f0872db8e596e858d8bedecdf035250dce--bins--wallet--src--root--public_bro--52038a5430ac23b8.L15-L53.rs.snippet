@@ -1,0 +1,68 @@
+{
+	"highlightRanges": [
+		{
+			"first": 15,
+			"last": 53
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"fn render_transaction_fee_breakdown("
+			],
+			"startLine": 4
+		},
+		{
+			"lines": [
+				"    open: bool,",
+				"    custom_fee: bool,",
+				"    edit_action: Option<AnyElement>,",
+				") -> impl IntoElement {",
+				"    let mut total = display.fee_amount_with_usd(anchor_cache);",
+				"    if custom_fee {",
+				"        total.push_str(\" · Custom\");",
+				"    } else if let Some(maximum) = automatic_private_fee_bounds(estimate)",
+				"        .ok()",
+				"        .map(wallet_ops::PublicBroadcasterApprovalBounds::maximum_fee)",
+				"    {",
+				"        let fees = display.fee_display();",
+				"        // Round up so the shown maximum is never below the enforced one.",
+				"        let value = format_token_amount_ceiling_for_display(",
+				"            fees.chain_id,",
+				"            fees.fee_token,",
+				"            maximum,",
+				"            fees.registry,",
+				"        );",
+				"        total.push_str(\" · Max \");",
+				"        total.push_str(&fees.token_amount_value_with_usd(",
+				"            value,",
+				"            anchor_cache,",
+				"            fees.fee_token,",
+				"            maximum,",
+				"            false,",
+				"        ));",
+				"    }",
+				"    ui::private_action::transaction_fee_breakdown(",
+				"        delivery_element_id(key, kind, \"transaction-fee-breakdown\"),",
+				"        total,",
+				"        display.fee_rows(anchor_cache),",
+				"        ui::private_action::FeeBreakdownNotes {",
+				"            network_gas: display.gas_value(),",
+				"            shape: public_broadcaster_estimate_shape(estimate),",
+				"        },",
+				"        open,",
+				"        edit_action,",
+				"        move |open, _, cx| {",
+				"            root.update(cx, |root, cx| {",
+				"                root.set_transaction_fee_breakdown_open(kind, key, open, cx);",
+				"            });",
+				"        },",
+				"    )",
+				"}",
+				"",
+				"pub(in crate::root) fn render_public_broadcaster_tx_hash_row("
+			],
+			"startLine": 11
+		}
+	]
+}

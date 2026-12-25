@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 141,
+			"last": 146
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"def command_package(args):"
+			],
+			"startLine": 132
+		},
+		{
+			"lines": [
+				"    # Either variable replaces the target-specific flags below, dropping the static CRT.",
+				"    for variable in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS'):",
+				"        if os.environ.get(variable):",
+				"            raise PackagingError(f'{variable} is set and would override the static CRT flag')",
+				"    toolchain = os.environ.get('CARGO_TOOLCHAIN')",
+				"    cargo = ['cargo'] + ([f'+{toolchain}'] if toolchain else [])",
+				"",
+				"    build_extension(cargo)",
+				"    run(",
+				"        cargo + ['build', '--release', '--locked', '-p', 'wallet', '--features', 'hardware', '--target', TARGET],",
+				"        env={",
+				"            **os.environ,",
+				"            'RAILOXIDE_EXTENSION_BUNDLE': str(EXTENSION_BUNDLE),",
+				"            # Target-specific, so the WASM extension build and host build scripts keep the default."
+			],
+			"startLine": 137
+		}
+	]
+}

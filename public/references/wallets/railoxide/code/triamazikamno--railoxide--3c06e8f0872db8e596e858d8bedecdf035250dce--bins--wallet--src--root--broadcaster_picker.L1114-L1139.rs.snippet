@@ -1,0 +1,73 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1114,
+			"last": 1139
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl WalletRoot {"
+			],
+			"startLine": 555
+		},
+		{
+			"lines": [
+				"    pub(super) fn choose_broadcaster_from_picker(",
+				"        &mut self,",
+				"        target: BroadcasterPickerTarget,",
+				"        railgun_address: String,",
+				"        window: &mut Window,",
+				"        cx: &mut Context<'_, Self>,",
+				"    ) {"
+			],
+			"startLine": 1085
+		},
+		{
+			"lines": [
+				"        if let BroadcasterPickerTarget::Swap(view) = target {"
+			],
+			"startLine": 1103
+		},
+		{
+			"lines": [
+				"            });",
+				"            cx.notify();",
+				"            return;",
+				"        }",
+				"        let BroadcasterPickerTarget::Private { kind, key } = target else {",
+				"            return;",
+				"        };",
+				"        let choice = BroadcasterChoice::Specific { railgun_address };",
+				"        let Some((chain_id, fee_token, unwrap, native_top_up, favorites_only, allow_suspicious)) =",
+				"            (match kind {",
+				"                DeliveryFormKind::Send => self.send_forms.get(&key).map(|form| {",
+				"                    (",
+				"                        form.asset.chain_id,",
+				"                        form.selected_fee_token,",
+				"                        false,",
+				"                        false,",
+				"                        form.favorites_only_broadcasters,",
+				"                        form.allow_suspicious_broadcasters,",
+				"                    )",
+				"                }),",
+				"                DeliveryFormKind::Unshield => self.unshield_forms.get(&key).map(|form| {",
+				"                    (",
+				"                        form.asset.chain_id,",
+				"                        form.selected_fee_token,",
+				"                        form.unwrap,",
+				"                        form.native_top_up_enabled && form.native_top_up.is_some(),",
+				"                        form.favorites_only_broadcasters,",
+				"                        form.allow_suspicious_broadcasters,",
+				"                    )",
+				"                }),",
+				"            })",
+				"        else {",
+				"            return;",
+				"        };"
+			],
+			"startLine": 1110
+		}
+	]
+}

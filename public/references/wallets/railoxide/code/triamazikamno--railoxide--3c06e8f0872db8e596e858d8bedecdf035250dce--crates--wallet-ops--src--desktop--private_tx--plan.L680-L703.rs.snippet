@@ -1,0 +1,58 @@
+{
+	"highlightRanges": [
+		{
+			"first": 680,
+			"last": 703
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"pub(in crate::desktop) async fn prepare_desktop_send_plan_without_broadcaster_fee(",
+				"    request: DesktopSendPlanRequest<'_>,",
+				"    http: &HttpContext,",
+				") -> Result<PreparedPrivatePlan<SendPlan>> {",
+				"    if request.session.chain_id != request.chain_id {",
+				"        return Err(eyre!("
+			],
+			"startLine": 668
+		},
+		{
+			"lines": [
+				"            request.chain_id",
+				"        ));",
+				"    }",
+				"",
+				"    let recipient = request.recipient.trim();",
+				"    let recipient_data = parse_railgun_recipient(recipient)?;",
+				"    let chain = effective_desktop_chain_config(request.chain_id, request.effective_chain)?;",
+				"    let artifact_source = artifact_source(http, request.session.db.as_ref())?;",
+				"    let prover = request.session.prover_service(&artifact_source);",
+				"    let chain_handle = request",
+				"        .session",
+				"        .sync_manager",
+				"        .chain_handle(&request.session.chain_key)",
+				"        .await",
+				"        .ok_or_else(|| eyre!(\"chain handle not found for chain {}\", request.chain_id))?;",
+				"    let mut forest = chain_handle.forest.read().await.clone();",
+				"    forest.compute_roots();",
+				"",
+				"    let utxos = request.session.unspent_utxos();",
+				"    let send_request = RailgunSendRequest {",
+				"        token_address: request.token,",
+				"        amount: request.amount,",
+				"        recipient: recipient_data,",
+				"        verify_proof: request.verify_proof,",
+				"        spend_up_to: false,",
+				"        broadcaster_fee: None,",
+				"        min_gas_price: 0,",
+				"    };",
+				"    update_transaction_generation_stage(",
+				"        request.progress_tx,",
+				"        TransactionGenerationStage::SelectingPrivateNotes,",
+				"    );"
+			],
+			"startLine": 676
+		}
+	]
+}

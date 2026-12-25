@@ -1,0 +1,26 @@
+{
+	"highlightRanges": [
+		{
+			"first": 86,
+			"last": 88
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"Use an https address for a node on another computer if you can. Over http, others on the way can read and change the traffic. That can be a Tor exit, the proxy or, on a home network, another device. With https the traffic is encrypted and the wallet checks the node's certificate.",
+				"",
+				"A node that keeps no old history, such as one without logs from before Ethereum's merge, needs quick sync, indexed artifacts or an archive endpoint for the first private sync. Without any of them, that sync stops at the first blocks the node can't serve. An archive endpoint gets block hashes and Railgun contract logs, but no account addresses.",
+				"",
+				"## Chain Data Sources",
+				"",
+				"The wallet trusts its RPC providers, indexers and artifact sources for the commitment and nullifier data it syncs, and does not cross-check them against each other or against the contract. A dishonest source can hide incoming funds or show notes that don't exist, so balances can be wrong. It can't spend or redirect your private funds this way, because the Railgun contract rejects proofs built on unknown data. The wallet simulates a send before submitting it, which catches bad data unless the same provider also fakes the simulation. A self-broadcast send can then be mined and fail, and your public account still pays its gas.",
+				"",
+				"## Public Broadcasters",
+				"",
+				"Public broadcasters help submit private transactions without using your own public account for every transaction. A broadcaster can still observe metadata required to evaluate and relay the request it receives. Broadcasters and Waku peers can tell that a request comes from RailOxide rather than another Railgun wallet. On Arbitrum, private transactions RailOxide sends through a public broadcaster can also be told apart on chain, because they bind a minimum gas price of zero."
+			],
+			"startLine": 82
+		}
+	]
+}

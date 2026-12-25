@@ -1,0 +1,28 @@
+{
+	"highlightRanges": [
+		{
+			"first": 80,
+			"last": 84
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"if [[ -n \"$macos_minimum_version\" ]]; then",
+				"  export MACOSX_DEPLOYMENT_TARGET=\"$macos_minimum_version\"",
+				"fi",
+				"if [[ -n \"$cargo_features\" ]]; then",
+				"  \"${cargo_command[@]}\" build --release --locked -p wallet --features \"$cargo_features\"",
+				"else",
+				"  \"${cargo_command[@]}\" build --release --locked -p wallet",
+				"fi",
+				"python3 \"$script_dir/verify-browser-extension.py\" \"$binary_src\" \"$RAILOXIDE_EXTENSION_BUNDLE\"",
+				"",
+				"rm -rf \"$app_bundle\"",
+				"mkdir -p \"$macos_dir\" \"$resources_dir\""
+			],
+			"startLine": 76
+		}
+	]
+}

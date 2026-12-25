@@ -1,0 +1,78 @@
+{
+	"highlightRanges": [
+		{
+			"first": 135,
+			"last": 144
+		},
+		{
+			"first": 348,
+			"last": 357
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const PRESETS: &[PresetSpec] = &["
+			],
+			"startLine": 64
+		},
+		{
+			"lines": [
+				"    PresetSpec {"
+			],
+			"startLine": 116
+		},
+		{
+			"lines": [
+				"        block_time: Duration::from_secs(1),",
+				"        // Milestones finalize within a few blocks of head; 16 leaves room for a brief stall.",
+				"        finality_depth: 16,",
+				"    },",
+				"    PresetSpec {",
+				"        chain_id: 42161,",
+				"        name: \"Arbitrum\",",
+				"        currency_name: \"Ether\",",
+				"        currency_symbol: \"ETH\",",
+				"        currency_decimals: 18,",
+				"        rpc_endpoints: &[",
+				"            \"https://arbitrum-one-public.nodies.app\",",
+				"            \"https://arb1.arbitrum.io/rpc\",",
+				"            \"https://arbitrum-one.public.blastapi.io\",",
+				"            \"https://arbitrum-one-rpc.publicnode.com\",",
+				"            \"https://api.zan.top/arb-one\",",
+				"            \"https://arbitrum.rpc.subquery.network/public\",",
+				"            \"https://arb1.lava.build\","
+			],
+			"startLine": 131
+		},
+		{
+			"lines": [
+				"    PresetSpec {"
+			],
+			"startLine": 330
+		},
+		{
+			"lines": [
+				"        native_usd_oracle: Some(address!(\"0x963d5d3aD2Dfd3fe759d376fF62A0963176DBdF5\")),",
+				"        block_time: Duration::from_secs(1),",
+				"        finality_depth: 64,",
+				"    },",
+				"    PresetSpec {",
+				"        chain_id: 8453,",
+				"        name: \"Base\",",
+				"        currency_name: \"Ether\",",
+				"        currency_symbol: \"ETH\",",
+				"        currency_decimals: 18,",
+				"        rpc_endpoints: &[",
+				"            \"https://base-rpc.publicnode.com\",",
+				"            \"https://base.api.pocket.network\",",
+				"            \"https://base.rpc.sentio.xyz\",",
+				"            \"https://base.public.blockpi.network/v1/rpc/public\",",
+				"            \"https://base-public.nodies.app\",",
+				"            \"https://base-mainnet.public.blastapi.io\",",
+				"            \"https://rpc.baseazul.dev\","
+			],
+			"startLine": 344
+		}
+	]
+}

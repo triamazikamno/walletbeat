@@ -1,0 +1,45 @@
+{
+	"highlightRanges": [
+		{
+			"first": 34,
+			"last": 37
+		},
+		{
+			"first": 152,
+			"last": 152
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"- Fully open source and non-profit",
+				"- Zero telemetry, zero home calls, zero added fees",
+				"- First-class integrated Tor support, isolated circuit for each sensitive operation",
+				"- Indexed POI tree support, prevents UTXO spend intent leaking to the poi proxy operator",
+				"- Hardware-derived wallets:",
+				"  - public accounts have full hardware wallet support.",
+				"  - 0zk accounts are derived deterministically by signing a hash with a hardware device, private keys are **not** stored in app, but for signing they are briefly exposed in memory.",
+				"    Full on-device 0zk signing support is to be added as soon as hardware wallet vendors add railgun-specific cryptography functions.",
+				"- Aggressive non-sensitive request batching to reduce rpc throttling",
+				"- Resilient public broadcaster network connection management",
+				"- Block-builder sponsored self-broadcasting mode (Mainnet only). This is a reliable and permissionless way to send private transactions using an empty/underfunded EOA without public broadcasters ",
+				"- Decentralized and leak-free pricing discovery via on-chain chainlink oracles. Used both for display and suspicious public broadcaster filtering"
+			],
+			"startLine": 30
+		},
+		{
+			"lines": [
+				"```bash",
+				"cargo run --bin wallet --features hardware",
+				"```",
+				"",
+				"Current hardware-wallet support is hardware-derived software custody, not native RAILGUN hardware signing. The desktop app asks the device to derive profile material, then uses derived wallet material in desktop memory to prepare and sign RAILGUN spends. Treat this as hardware-assisted recovery/authorization for a software wallet, not as a guarantee that private transaction signing remains inside the hardware device.",
+				"",
+				"## Privacy Model",
+				"",
+				"RailOxide is privacy-oriented, but metadata privacy depends on mode and infrastructure choices."
+			],
+			"startLine": 148
+		}
+	]
+}

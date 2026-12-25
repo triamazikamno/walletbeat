@@ -20,7 +20,7 @@ export const triamazikamno: WalletDeveloper = {
 	icon: 'NO_ICON',
 	jurisdiction: { type: 'UNKNOWN' },
 	linkedin: { type: 'NO_LINKEDIN_URL' },
-	privacyPolicy: { type: 'NO_PRIVACY_POLICY' },
+	privacyPolicy: 'https://github.com/triamazikamno/railoxide/blob/main/docs/privacy-policy.md',
 	repoUrl: 'https://github.com/triamazikamno',
 	twitter: { type: 'NO_TWITTER_URL' },
 	url: 'https://railoxide.eth.link/',

@@ -1,0 +1,61 @@
+{
+	"highlightRanges": [
+		{
+			"first": 470,
+			"last": 494
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl IndexedTransactCommitmentInput {",
+				"    fn sender_scan_output(&self) -> SenderScanOutput {"
+			],
+			"startLine": 452
+		},
+		{
+			"lines": [
+				"        SenderScanOutput {"
+			],
+			"startLine": 455
+		},
+		{
+			"lines": [
+				"            source: self.source.clone(),",
+				"        }",
+				"    }",
+				"",
+				"    fn scan(&self, keys: &WalletScanKeys) -> Option<Utxo> {",
+				"        let (tree, position) = normalize_tree_position(self.tree_number, self.tree_position);",
+				"        let shared_key = shared_symmetric_key(",
+				"            &keys.viewing_private_key,",
+				"            &self.blinded_sender_viewing_key.0,",
+				"        )",
+				"        .ok()?;",
+				"        let note = Note::decrypt_v2(",
+				"            &self.ciphertext,",
+				"            self.memo.as_ref(),",
+				"            &shared_key,",
+				"            keys.master_public_key,",
+				"        )",
+				"        .ok()?;",
+				"        if note.commitment() != self.hash {",
+				"            return None;",
+				"        }",
+				"        Some(Utxo::new(",
+				"            note,",
+				"            tree,",
+				"            position,",
+				"            self.source.clone(),",
+				"            UtxoCommitmentKind::Transact,",
+				"        ))",
+				"    }",
+				"}",
+				"",
+				"#[derive(Clone)]",
+				"pub struct IndexedShieldCommitmentInput {"
+			],
+			"startLine": 466
+		}
+	]
+}

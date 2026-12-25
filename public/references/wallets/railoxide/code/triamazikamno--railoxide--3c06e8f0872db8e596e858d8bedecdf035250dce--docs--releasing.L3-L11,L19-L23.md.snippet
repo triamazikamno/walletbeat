@@ -1,0 +1,46 @@
+{
+	"highlightRanges": [
+		{
+			"first": 3,
+			"last": 11
+		},
+		{
+			"first": 19,
+			"last": 23
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"# Releasing RailOxide",
+				"",
+				"Publishing a GitHub release starts three workflows from the release tag:",
+				"",
+				"- [`flatpak-release.yml`](../.github/workflows/flatpak-release.yml) builds and signs the Flatpak bundles, attaches them to the release, deploys the Flatpak repository to GitHub Pages and sends the release announcement.",
+				"- [`macos-release.yml`](../.github/workflows/macos-release.yml) builds the Apple Silicon DMG on `macos-15`, signs its checksum file, attaches the macOS files to the release and produces the Homebrew cask for promotion.",
+				"- [`windows-release.yml`](../.github/workflows/windows-release.yml) builds the x64 Windows ZIP on `windows-2022`, signs its checksum file, attaches the Windows files to the release and produces the Scoop manifest for promotion.",
+				"",
+				"All three workflows reject a tag that does not match `v` plus the wallet version in `bins/wallet/Cargo.toml`, or whose commit is not on `main`. The macOS and Windows workflows also reject local Cargo path dependencies or patches that the tagged checkout cannot resolve. Publishing a release is the only way to run them, so never publish a release or tag to test something.",
+				"",
+				"All three publication jobs run in the `flatpak-release` environment and sign with its release key. That environment's protection rules gate macOS and Windows publication as well as Flatpak publication. Pull-request builds never receive the key or release-write permission.",
+				"",
+				"## Release assets",
+				"",
+				"Each publisher owns a fixed set of asset names:",
+				"",
+				"| Publisher | Assets |",
+				"| --- | --- |",
+				"| Flatpak | `RailOxide-<TAG>-x86_64.flatpak`, `RailOxide-<TAG>-no-hardware-x86_64.flatpak`, `RailOxide-<TAG>-aarch64.flatpak`, `RailOxide-<TAG>-no-hardware-aarch64.flatpak`, `RailOxide-<TAG>-build-provenance.tar.gz`, `SHA256SUMS`, `SHA256SUMS.asc` |",
+				"| macOS | `RailOxide-<TAG>-macos-arm64.dmg`, `RailOxide-<TAG>-macos-SHA256SUMS`, `RailOxide-<TAG>-macos-SHA256SUMS.asc` |",
+				"| Windows | `RailOxide-<TAG>-windows-x64.zip`, `RailOxide-<TAG>-windows-SHA256SUMS`, `RailOxide-<TAG>-windows-SHA256SUMS.asc` |",
+				"",
+				"`SHA256SUMS.asc` signs `SHA256SUMS`, which covers the Flatpak assets. `RailOxide-<TAG>-macos-SHA256SUMS.asc` signs `RailOxide-<TAG>-macos-SHA256SUMS`, which covers the DMG. `RailOxide-<TAG>-windows-SHA256SUMS.asc` signs `RailOxide-<TAG>-windows-SHA256SUMS`, which covers the Windows ZIP. The public key is published at `https://triamazikamno.github.io/railoxide/flatpak/flatpak-release-public.gpg`.",
+				"",
+				"Each publisher uploads, checks and verifies only its own names. It never replaces or deletes another platform's assets, so the workflows can finish in any order. A release can briefly carry some platforms' files before the others arrive.",
+				"",
+				"The macOS build summary records the version, tag, source commit, Rust version, architecture, deployment target, DMG checksum and runner image. The same `build-provenance.json` travels in the `macos-release` workflow artifact. The Windows build summary records the same fields, with the Rust target in place of the deployment target and the ZIP checksum in place of the DMG checksum, and its `build-provenance.json` travels in the `windows-release` artifact."
+			],
+			"startLine": 1
+		}
+	]
+}

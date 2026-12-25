@@ -1,0 +1,98 @@
+{
+	"highlightRanges": [
+		{
+			"first": 38,
+			"last": 78
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl WalletRoot {"
+			],
+			"startLine": 4
+		},
+		{
+			"lines": [
+				"    pub(super) fn render_private_balance_hero(",
+				"        root: Entity<Self>,",
+				"        total_balance: String,",
+				"        receive_available: bool,",
+				"        send_asset: Option<UnshieldAsset>,",
+				"        unshield_asset: Option<UnshieldAsset>,",
+				"        swap_entry: Option<Result<Address, &'static str>>,",
+				"        actions_available: bool,",
+				"        syncing: bool,",
+				"    ) -> gpui::Div {"
+			],
+			"startLine": 7
+		},
+		{
+			"lines": [
+				"        ui::private_assets::private_balance("
+			],
+			"startLine": 24
+		},
+		{
+			"lines": [
+				"            div()"
+			],
+			"startLine": 27
+		},
+		{
+			"lines": [
+				"                .child(Self::render_private_receive_button(",
+				"                    receive_root,",
+				"                    \"wallet-private-hero-receive\",",
+				"                    receive_available,",
+				"                ))",
+				"                .child(",
+				"                    app_button(\"wallet-private-hero-send\", \"Send\")",
+				"                        .child(Icon::new(RailgunActionIcon::Send).small())",
+				"                        .outline()",
+				"                        .when(can_send, |button| button.bg(rgb(theme::SURFACE)))",
+				"                        .disabled(!can_send)",
+				"                        .tooltip(private_send_action_tooltip(",
+				"                            can_send,",
+				"                            actions_available,",
+				"                            syncing,",
+				"                            \"No sendable private asset available\",",
+				"                        ))",
+				"                        .on_click(move |_event, window, cx| {",
+				"                            let Some(asset) = send_asset.clone() else {",
+				"                                return;",
+				"                            };",
+				"                            send_root.update(cx, |root, cx| {",
+				"                                root.open_send_form(asset, window, cx);",
+				"                            });",
+				"                        }),",
+				"                )",
+				"                .child(",
+				"                    app_button(\"wallet-private-hero-unshield\", \"Unshield\")",
+				"                        .child(Icon::new(IconName::Globe).small())",
+				"                        .outline()",
+				"                        .when(can_unshield, |button| button.bg(rgb(theme::SURFACE)))",
+				"                        .disabled(!can_unshield)",
+				"                        .tooltip(private_unshield_action_tooltip(",
+				"                            can_unshield,",
+				"                            actions_available,",
+				"                            syncing,",
+				"                            \"No unshieldable private asset available\",",
+				"                        ))",
+				"                        .on_click(move |_event, window, cx| {",
+				"                            let Some(asset) = unshield_asset.clone() else {",
+				"                                return;",
+				"                            };",
+				"                            unshield_root.update(cx, |root, cx| {",
+				"                                root.open_unshield_form(asset, window, cx);",
+				"                            });",
+				"                        }),",
+				"                )",
+				"                .when_some(swap_entry, |actions, entry| {",
+				"                    actions.child(render_private_swap_button(",
+				"                        \"wallet-private-hero-swap\".into(),"
+			],
+			"startLine": 33
+		}
+	]
+}

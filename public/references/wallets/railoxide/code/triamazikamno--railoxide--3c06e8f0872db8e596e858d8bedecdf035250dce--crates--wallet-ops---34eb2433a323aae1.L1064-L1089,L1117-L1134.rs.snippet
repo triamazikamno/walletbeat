@@ -1,0 +1,84 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1064,
+			"last": 1089
+		},
+		{
+			"first": 1117,
+			"last": 1134
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"#[tokio::test]",
+				"async fn public_action_reads_go_to_sensitive_endpoints_and_broadcast_to_submit_ones() {",
+				"    let (general_only, general_server, general_methods) = session_endpoint(21_000, |_| {}).await;",
+				"    let (reader, reader_server, reader_methods) = session_endpoint(21_000, |_| {}).await;",
+				"    let (submitter, submitter_server, submitter_methods) = session_endpoint(21_000, |_| {}).await;",
+				"    let roles = |general, sensitive, submit| crate::RpcEndpointRoles {",
+				"        general,",
+				"        sensitive,",
+				"        submit,",
+				"    };",
+				"    let route = RpcChainRoute::new_with_transports(",
+				"        1,",
+				"        vec![",
+				"            (",
+				"                general_only.into(),",
+				"                crate::RpcTransport::Wallet,",
+				"                roles(true, false, false),",
+				"            ),",
+				"            (",
+				"                reader.into(),",
+				"                crate::RpcTransport::Wallet,",
+				"                roles(false, true, false),",
+				"            ),",
+				"            (",
+				"                submitter.into(),",
+				"                crate::RpcTransport::Wallet,",
+				"                roles(false, false, true),",
+				"            ),",
+				"        ],",
+				"    );",
+				"    let mut command_rx = None;",
+				"    let (event_tx, mut event_rx) = tokio::sync::mpsc::unbounded_channel();",
+				"    let mut handoff =",
+				"        |_: FixedBytes<32>, _: &TransactionRequest, _: &[u8]| -> Result<()> { Ok(()) };"
+			],
+			"startLine": 1060
+		},
+		{
+			"lines": [
+				"    })",
+				"    .await",
+				"    .expect(\"the attempt is submitted\");",
+				"",
+				"    assert!(general_methods.lock().unwrap().is_empty());",
+				"    let reader_methods = reader_methods.lock().unwrap().clone();",
+				"    let read = |method: &str| reader_methods.iter().any(|read| read == method);",
+				"    assert!(",
+				"        [\"eth_gasPrice\", \"eth_maxPriorityFeePerGas\", \"eth_feeHistory\"]",
+				"            .into_iter()",
+				"            .any(read)",
+				"    );",
+				"    assert!(read(\"eth_getTransactionCount\") && read(\"eth_estimateGas\"));",
+				"    assert!(",
+				"        !reader_methods",
+				"            .iter()",
+				"            .any(|read| read == \"eth_sendRawTransaction\")",
+				"    );",
+				"    assert_eq!(",
+				"        *submitter_methods.lock().unwrap(),",
+				"        vec![\"eth_sendRawTransaction\".to_owned()]",
+				"    );",
+				"    general_server.abort();",
+				"    reader_server.abort();",
+				"    submitter_server.abort();",
+				"}"
+			],
+			"startLine": 1113
+		}
+	]
+}

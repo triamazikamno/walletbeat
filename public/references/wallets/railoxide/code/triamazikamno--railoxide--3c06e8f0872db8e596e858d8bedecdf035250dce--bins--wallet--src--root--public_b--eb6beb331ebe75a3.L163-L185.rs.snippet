@@ -1,0 +1,52 @@
+{
+	"highlightRanges": [
+		{
+			"first": 163,
+			"last": 185
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl<'a> PublicBroadcasterCostDisplay<'a> {"
+			],
+			"startLine": 4
+		},
+		{
+			"lines": [
+				"    }",
+				"}",
+				"",
+				"impl PublicBroadcasterFeeDisplay<'_> {",
+				"    pub(in crate::root) fn fee_rows(",
+				"        &self,",
+				"        anchor_cache: &TokenAnchorRateCache,",
+				"    ) -> Vec<ui::private_action::DisplayRow> {",
+				"        let breakdown = self.fee_breakdown();",
+				"        [",
+				"            (",
+				"                \"Gas cost\",",
+				"                self.native_gas_cost_value_with_usd(&breakdown, anchor_cache),",
+				"            ),",
+				"            (",
+				"                \"Broadcaster's fee\",",
+				"                self.broadcaster_fee_value_with_usd(&breakdown, anchor_cache),",
+				"            ),",
+				"        ]",
+				"        .into_iter()",
+				"        .map(|(label, value)| ui::private_action::DisplayRow {",
+				"            label: label.into(),",
+				"            value,",
+				"            suffix: None,",
+				"        })",
+				"        .collect()",
+				"    }",
+				"",
+				"    pub(in crate::root) fn fee_amount(&self) -> String {",
+				"        format_token_amount_for_display(",
+				"            self.chain_id,"
+			],
+			"startLine": 159
+		}
+	]
+}

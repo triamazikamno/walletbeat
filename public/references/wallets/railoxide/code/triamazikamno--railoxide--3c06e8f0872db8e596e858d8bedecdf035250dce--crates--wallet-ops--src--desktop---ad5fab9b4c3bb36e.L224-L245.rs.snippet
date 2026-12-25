@@ -1,0 +1,59 @@
+{
+	"highlightRanges": [
+		{
+			"first": 224,
+			"last": 245
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl PublicBroadcasterWaku {"
+			],
+			"startLine": 159
+		},
+		{
+			"lines": [
+				"    pub(crate) async fn start_node(",
+				"        &self,",
+				"    ) -> Result<(Box<dyn SubmissionNode>, OperationHttpClient)> {"
+			],
+			"startLine": 192
+		},
+		{
+			"lines": [
+				"        config.direct_peers = seeds;",
+				"        config.backup_peers = Vec::new();",
+				"        config.max_peers = Some(SUBMISSION_NODE_MAX_PEERS);",
+				"",
+				"        let operation = self",
+				"            .http",
+				"            .operation_http_client()",
+				"            .await",
+				"            .wrap_err(\"Waku delivery network is unavailable\")?;",
+				"        let http_client = operation.client().clone();",
+				"        let network = if network_mode == WalletNetworkMode::Tor {",
+				"            let provider = operation",
+				"                .tor_client_provider()",
+				"                .ok_or_else(|| waku_unavailable(\"the submission has no isolated Tor client\"))?;",
+				"            RelayNetworkConfig::tor_with_client_provider(provider, http_client)",
+				"        } else {",
+				"            RelayNetworkConfig {",
+				"                mode: RelayNetworkMode::Direct,",
+				"                http_client: Some(http_client),",
+				"                tor_client: None,",
+				"            }",
+				"        };",
+				"        if self.scope.is_closed() {",
+				"            return Err(waku_unavailable(\"the wallet is locked\"));",
+				"        }",
+				"        let node = self.build_node(SubmissionNodeSpec { config, network })?;",
+				"        tracing::info!(",
+				"            peer_id = ?node.local_peer_id(),",
+				"            seeds = seed_count,",
+				"            isolation = ?operation.isolation(),"
+			],
+			"startLine": 220
+		}
+	]
+}

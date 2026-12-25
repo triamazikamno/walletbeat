@@ -1,0 +1,67 @@
+{
+	"highlightRanges": [
+		{
+			"first": 860,
+			"last": 874
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl ChainEditor {"
+			],
+			"startLine": 123
+		},
+		{
+			"lines": [
+				"    fn render_custom_group(",
+				"        chains: &[&ChainSummary],",
+				"        unavailable: bool,",
+				"        cx: &Context<'_, Self>,",
+				"    ) -> gpui::Div {"
+			],
+			"startLine": 835
+		},
+		{
+			"lines": [
+				"        div()"
+			],
+			"startLine": 843
+		},
+		{
+			"lines": [
+				"            .child(",
+				"                div()"
+			],
+			"startLine": 849
+		},
+		{
+			"lines": [
+				"                    .rounded_md()",
+				"                    .border_1()",
+				"                    .border_dashed()",
+				"                    .border_color(cx.theme().border)",
+				"                    .child(",
+				"                        app_muted_text(",
+				"                            \"No custom chains yet. Add any EVM chain by chain ID and RPC endpoint. \\",
+				"                             Custom chains are public only: no private balances and no Shield.\",",
+				"                        )",
+				"                        .whitespace_normal(),",
+				"                    )",
+				"                    .child(",
+				"                        app_button(\"chain-add-empty\", \"Add chain\")",
+				"                            .icon(IconName::Plus)",
+				"                            .small()",
+				"                            .disabled(unavailable)",
+				"                            .on_click(cx.listener(|this, _, window, cx| {",
+				"                                this.edit(ChainDraft::new(), false, window, cx);",
+				"                            })),",
+				"                    ),",
+				"            )",
+				"    }",
+				""
+			],
+			"startLine": 856
+		}
+	]
+}

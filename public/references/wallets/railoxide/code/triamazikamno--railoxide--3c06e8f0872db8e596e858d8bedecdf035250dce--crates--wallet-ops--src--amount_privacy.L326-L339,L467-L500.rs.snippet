@@ -1,0 +1,106 @@
+{
+	"highlightRanges": [
+		{
+			"first": 326,
+			"last": 339
+		},
+		{
+			"first": 467,
+			"last": 500
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"pub fn evaluate_shield_hints(input: &ShieldHintInput<'_>) -> ShieldHints {"
+			],
+			"startLine": 309
+		},
+		{
+			"lines": [
+				"    }",
+				"}",
+				"",
+				"#[must_use]",
+				"pub fn evaluate_unshield_hints(input: &UnshieldHintInput<'_>) -> UnshieldHints {",
+				"    let mut factors: Vec<PrivacyFactor> = [",
+				"        sender_factor(input.sender),",
+				"        input.recipient_deposited.then_some(PrivacyFactor {",
+				"            level: PrivacyLevel::Bad,",
+				"            kind: PrivacyFactorKind::RecipientDeposited,",
+				"        }),",
+				"        input.native_top_up.then_some(PrivacyFactor {",
+				"            level: PrivacyLevel::Caution,",
+				"            kind: PrivacyFactorKind::GasTopUp,",
+				"        }),",
+				"        input",
+				"            .planned",
+				"            .and_then(|planned| recent_deposit_factor(planned, input.now)),",
+				"        input.relay.map(relay_factor),",
+				"        Some(network_factor(input.route)),",
+				"    ]",
+				"    .into_iter()"
+			],
+			"startLine": 322
+		},
+		{
+			"lines": [
+				"pub fn wallet_note_for_ui_fixture(",
+				"    token: Address,",
+				"    tree: u32,",
+				"    value: U256,",
+				"    block_number: u64,",
+				"    shield: bool,",
+				") -> WalletUtxo {"
+			],
+			"startLine": 434
+		},
+		{
+			"lines": [
+				"    };",
+				"    WalletUtxo::new(Utxo::new(note, tree, 0, source, kind))",
+				"}",
+				"",
+				"/// Whether `recipient` is the address of one of `accounts` that owns a Shield entry on",
+				"/// `chain_id` whose shielding transaction was included and succeeded. Reads stored activity",
+				"/// only.",
+				"#[must_use]",
+				"pub fn recipient_deposited(",
+				"    recipient: Address,",
+				"    chain_id: u64,",
+				"    accounts: &[PublicAccountMetadata],",
+				"    entries: &[ActivityEntry],",
+				") -> bool {",
+				"    accounts",
+				"        .iter()",
+				"        .filter(|account| account.address == recipient)",
+				"        .any(|account| {",
+				"            entries.iter().any(|entry| {",
+				"                matches!(&entry.owner, ActivityOwner::Account(uuid) if *uuid == account.public_account_uuid)",
+				"                    && shield_succeeded(entry, chain_id)",
+				"            })",
+				"        })",
+				"}",
+				"",
+				"fn shield_succeeded(entry: &ActivityEntry, chain_id: u64) -> bool {",
+				"    // An observer can still write an outcome into a cleared stub.",
+				"    !entry.cleared",
+				"        && entry.kind == ActivityKind::Shield",
+				"        && entry.network == ActivityNetwork::Evm(chain_id)",
+				"        && entry.attempts.iter().any(|attempt| {",
+				"            attempt.step == ActivityStep::Main",
+				"                && matches!(",
+				"                    attempt.outcome,",
+				"                    Some(ActivityAttemptOutcome::Included { success: true, .. })",
+				"                )",
+				"        })",
+				"}",
+				"",
+				"fn token_statistics(",
+				"    status: &AmountStatisticsStatus,",
+				"    token: Address,"
+			],
+			"startLine": 463
+		}
+	]
+}

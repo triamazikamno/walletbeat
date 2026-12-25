@@ -1,0 +1,54 @@
+{
+	"highlightRanges": [
+		{
+			"first": 30,
+			"last": 35
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl WalletRoot {"
+			],
+			"startLine": 3
+		},
+		{
+			"lines": [
+				"    pub(in crate::root) fn open_public_action_dialog(",
+				"        &mut self,",
+				"        public_account_uuid: Arc<str>,",
+				"        asset: PublicAssetId,",
+				"        window: &mut Window,",
+				"        cx: &mut Context<'_, Self>,",
+				"    ) {"
+			],
+			"startLine": 14
+		},
+		{
+			"lines": [
+				"        if self.selected_public_account_predicted() {",
+				"            self.schedule_account_public_balance_refresh("
+			],
+			"startLine": 23
+		},
+		{
+			"lines": [
+				"                self.public_form.selected_account_uuid.as_deref(),",
+				"                None,",
+				"                cx,",
+				"            );",
+				"        }",
+				"        self.public_form.action_mode = if self.selected_chain_has_railgun() {",
+				"            PublicActionMode::Shield",
+				"        } else {",
+				"            PublicActionMode::Send",
+				"        };",
+				"        self.reset_public_action_gas_fee_quotes();",
+				"        self.clear_public_action_dialog_inputs(window, cx);",
+				"        #[cfg(debug_assertions)]",
+				"        if self.open_public_shield_error_ui_fixture(asset, window, cx) {"
+			],
+			"startLine": 26
+		}
+	]
+}

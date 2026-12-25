@@ -1,0 +1,45 @@
+{
+	"highlightRanges": [
+		{
+			"first": 651,
+			"last": 665
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl WalletRoot {"
+			],
+			"startLine": 363
+		},
+		{
+			"lines": [
+				"    fn render_shareable_viewing_key_export_row(",
+				"        root: &Entity<Self>,",
+				"        source: WalletSource,",
+				"        shareable_viewing_key: Option<&Zeroizing<String>>,",
+				"    ) -> gpui::Div {",
+				"        render_key_export_reveal_row(",
+				"            root,",
+				"            KeyExportSecretKind::ShareableViewingKey,",
+				"            \"Shareable view-only key\",",
+				"            \"Show view-only key\",",
+				"            \"wallet-key-export-view-only-copy\",",
+				"            shareable_viewing_key,",
+				"        )",
+				"        .child(",
+				"            app_muted_text(",
+				"                \"Anyone with this key can see this wallet’s past and future private transactions. You cannot revoke that access.\",",
+				"            )",
+				"            .whitespace_normal(),",
+				"        )",
+				"        .when(source.is_hardware_derived(), |row| {",
+				"            row.child(",
+				"                app_muted_text(\"Unlock and select the matching hardware wallet before exporting this key.\")",
+				"                    .whitespace_normal(),",
+				"            )"
+			],
+			"startLine": 646
+		}
+	]
+}

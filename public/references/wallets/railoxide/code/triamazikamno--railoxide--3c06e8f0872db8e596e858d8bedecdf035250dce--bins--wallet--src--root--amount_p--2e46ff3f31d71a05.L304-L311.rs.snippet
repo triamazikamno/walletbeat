@@ -1,0 +1,44 @@
+{
+	"highlightRanges": [
+		{
+			"first": 304,
+			"last": 311
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"fn factor_text(",
+				"    kind: PrivacyFactorKind,",
+				"    unshields: usize,",
+				"    format_amount: &dyn Fn(U256) -> String,",
+				"    send: bool,",
+				") -> (String, Vec<Range<usize>>) {",
+				"    let text = match kind {"
+			],
+			"startLine": 282
+		},
+		{
+			"lines": [
+				"        PrivacyFactorKind::QuietPeriod {",
+				"            exits_24h,",
+				"            exits_30d,",
+				"            suggest_waiting,",
+				"        } => quiet_period_text(exits_24h, exits_30d, suggest_waiting),",
+				"        PrivacyFactorKind::RecentDeposit { age_secs } => format!(",
+				"            \"This exit spends funds deposited {} ago. The short interval can make the two transactions easier to link.\",",
+				"            age_text(age_secs)",
+				"        ),",
+				"        PrivacyFactorKind::Sender(sender) => sender_text(sender, send).to_owned(),",
+				"        PrivacyFactorKind::RecipientDeposited => {",
+				"            \"This address previously deposited into the pool. Withdrawing to it may make it easier to correlate your deposits and withdrawals.\".to_owned()",
+				"        }",
+				"        PrivacyFactorKind::GasTopUp => ui::private_action::NATIVE_TOP_UP_LINKAGE_WARNING.to_owned(),",
+				"        PrivacyFactorKind::Network(route) => network_text(route).to_owned(),",
+				"        PrivacyFactorKind::Relay(route) => relay_text(route).to_owned(),",
+				"    };"
+			],
+			"startLine": 299
+		}
+	]
+}

@@ -1,0 +1,113 @@
+{
+	"highlightRanges": [
+		{
+			"first": 219,
+			"last": 234
+		},
+		{
+			"first": 391,
+			"last": 406
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl WalletRoot {"
+			],
+			"startLine": 3
+		},
+		{
+			"lines": [
+				"    pub(in crate::root) fn initialize_send_form(",
+				"        &mut self,",
+				"        asset: UnshieldAsset,",
+				"        window: &mut Window,",
+				"        cx: &mut Context<'_, Self>,",
+				"    ) {"
+			],
+			"startLine": 75
+		},
+		{
+			"lines": [
+				"        self.send_forms.insert("
+			],
+			"startLine": 204
+		},
+		{
+			"lines": [
+				"            SendFormState {"
+			],
+			"startLine": 206
+		},
+		{
+			"lines": [
+				"                recipient_suggestions_scroll: ScrollHandle::new(),",
+				"                amount_input,",
+				"                asset_select,",
+				"                asset_select_items,",
+				"                delivery_mode: DeliveryMode::PublicBroadcaster,",
+				"                gas_payer,",
+				"                self_broadcast_gas_fee: gas_fee_editor,",
+				"                self_broadcast_funding: SelfBroadcastFundingMode::PublicBalance,",
+				"                sponsored_incentive: SponsoredIncentive::Standard,",
+				"                sponsored_custom_incentive_input,",
+				"                sponsored_funding_estimate: None,",
+				"                sponsored_funding_breakdown_open: false,",
+				"                sponsored_estimate_id: 0,",
+				"                sponsored_estimate_pending: false,",
+				"                selected_fee_token,",
+				"                broadcaster_choice: BroadcasterChoice::Random,",
+				"                fee_mode: FeeHandlingMode::DeductFromAmount,",
+				"                allow_suspicious_broadcasters: self.default_allow_suspicious_broadcasters,",
+				"                favorites_only_broadcasters: false,",
+				"                transaction_fee_breakdown_open: false,",
+				"                pending_programmatic_amount_input: None,",
+				"                cost_estimate_pending: false,",
+				"                estimating_cost: false,",
+				"                cost_estimate: None,"
+			],
+			"startLine": 215
+		},
+		{
+			"lines": [
+				"    pub(in crate::root) fn set_send_asset(",
+				"        &mut self,",
+				"        key: UnshieldAssetKey,",
+				"        asset: UnshieldAsset,",
+				"        window: &mut Window,",
+				"        cx: &mut Context<'_, Self>,",
+				"    ) {"
+			],
+			"startLine": 283
+		},
+		{
+			"lines": [
+				"        }",
+				"        self.debounce_sponsored_funding_estimate(DeliveryFormKind::Send, key, cx);",
+				"    }",
+				"",
+				"    pub(in crate::root) fn set_send_delivery_mode(",
+				"        &mut self,",
+				"        key: UnshieldAssetKey,",
+				"        mode: DeliveryMode,",
+				"        window: &mut Window,",
+				"        cx: &mut Context<'_, Self>,",
+				"    ) {",
+				"        let Some(form) = self.send_forms.get(&key) else {",
+				"            return;",
+				"        };",
+				"        if form.generating || form.delivery_mode == mode || form.gateway_execution.is_some() {",
+				"            return;",
+				"        }",
+				"        if mode == DeliveryMode::SelfBroadcast && !form.gas_payer.choices.available() {",
+				"            return;",
+				"        }",
+				"        if self.confirm_leaving_input_pin(",
+				"            DeliveryFormKind::Send,",
+				"            key,",
+				"            window,"
+			],
+			"startLine": 387
+		}
+	]
+}

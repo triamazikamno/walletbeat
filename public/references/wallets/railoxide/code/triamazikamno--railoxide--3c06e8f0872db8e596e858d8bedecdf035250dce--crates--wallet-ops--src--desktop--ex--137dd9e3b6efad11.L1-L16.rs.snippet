@@ -1,0 +1,35 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1,
+			"last": 16
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"//! A private swap's order: input planning, review, and the signed hooks and order.",
+				"//!",
+				"//! Planning selects POI-spendable notes and checks the batch limit and the app-data budget",
+				"//! without proving. The review quotes without hooks and prices the order limit. Both run before",
+				"//! the setup is confirmed, for a preview or a reserved executor; signing needs the confirmed",
+				"//! delegation. Signing checks cached anchors and signs the pre-hook at the executor's current",
+				"//! nonce `k`, for Reshield and Across delivery the post-hook at `k + 1`, and the order, persists",
+				"//! all of them with the input reservation, and only then sends the order. That request is the",
+				"//! only one that carries signed hooks. An External order pays its receiver directly and a NEAR",
+				"//! Intents order its verified deposit address; neither has a post-hook. A private Bridge",
+				"//! delivery first signs and persists its destination stealth account's guarded shield on the",
+				"//! destination chain, which the Across post-hook's deposit message carries.",
+				"//!",
+				"//! The pre-hook unshields the planned amount, the private spend. Railgun takes its unshield",
+				"//! fee from that value, so the order, its quote, and the pre-hook's approval use what the",
+				"//! executor then holds, the order's sell amount.",
+				"",
+				"use std::fmt;",
+				"use std::sync::Arc;",
+				"use std::sync::atomic::{AtomicU64, Ordering};"
+			],
+			"startLine": 1
+		}
+	]
+}
