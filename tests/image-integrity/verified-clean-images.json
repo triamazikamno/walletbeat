@@ -1179,6 +1179,18 @@
 		"hash": "bee6c788ef3168d15da9c65773e28f90dafed7a053a47bf35e9b38c3ced8389d",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]
 	},
+	"public/references/wallets/railoxide/screenshots/2026-12-27-railoxide-choices.png": {
+		"hash": "4647430ce26370e5cd29120b3d1affdc240a76672e4c40e4f20dfe50c6501ea9",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/railoxide/screenshots/2026-12-27-railoxide-ledger.png": {
+		"hash": "180d36fb86bd0a3bb356038f2e582db5bc88d0d655b0e0657209b9d6a278f569",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
+	"public/references/wallets/railoxide/screenshots/2026-12-27-railoxide-trezor.png": {
+		"hash": "91127226ac8e769b655b4e4f3b1c1a1b38c89a78682ea284b32d1042ce95747a",
+		"passedTests": ["blockiness", "file-format", "png-optimized"]
+	},
 	"public/references/wallets/rainbow/screenshots/2026-06-08-privacy-analytics-settings.png": {
 		"hash": "91fe1c9a3c97e4644f2c3c6fbf8f0d72ceb1ac394f8abcd85610fc38a6b96c07",
 		"passedTests": ["blockiness", "file-format", "png-optimized"]

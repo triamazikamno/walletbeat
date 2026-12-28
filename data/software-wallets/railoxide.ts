@@ -2,12 +2,26 @@ import { mattmatt } from '@/data/contributors/0xmattmatt'
 import { triamazikamno } from '@/data/contributors/triamazikamno'
 import type { SoftwareWallet } from '@/data/software-wallets'
 import { WalletProfile } from '@/schema/features/profile'
+import {
+	HardwareWalletConnection,
+	HardwareWalletType,
+	type SupportedHardwareWallet,
+} from '@/schema/features/security/hardware-wallet-support'
 import { TransactionSubmissionL2Type } from '@/schema/features/self-sovereignty/transaction-submission'
 import { supported } from '@/schema/features/support'
 import { FOSSLicense, LicensingType } from '@/schema/features/transparency/license'
 import type { ArtifactSigningDetails } from '@/schema/features/transparency/release-transparency'
 import { refTodo } from '@/schema/reference'
 import { Variant } from '@/schema/variants'
+import { mdParagraph } from '@/types/content'
+
+const hardwareSigningNote = mdParagraph(`
+	RailOxide connects to hardware wallets only over USB. WalletConnect is for decentralized applications.
+	Ledger and Trezor sign public EVM account transactions on the device.
+	For hardware-derived wallets, RailOxide signs private Railgun and public Tron transactions on the desktop.
+	It derives the signing keys in memory after device approval.
+	The optional Flatpak build without hardware support cannot connect to either device.
+`)
 
 export const railoxide: SoftwareWallet = {
 	metadata: {
@@ -84,7 +98,46 @@ export const railoxide: SoftwareWallet = {
 			accountRecovery: null,
 			bugBountyProgram: null,
 			duressResistance: null,
-			hardwareWalletSupport: null,
+			hardwareWalletSupport: {
+				ref: [
+					{
+						file: 'public/references/wallets/railoxide/screenshots/2026-12-27-railoxide-choices.png',
+						label: 'RailOxide wallet setup with Ledger and Trezor options',
+					},
+					{
+						file: 'public/references/wallets/railoxide/screenshots/2026-12-27-railoxide-ledger.png',
+						label: 'Ledger connection and approval steps',
+					},
+					{
+						file: 'public/references/wallets/railoxide/screenshots/2026-12-27-railoxide-trezor.png',
+						label: 'Trezor connection and approval steps',
+					},
+					{
+						label: 'Hardware wallet support and private transaction signing',
+						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/README.md#L146-L152',
+					},
+					{
+						label: 'Public EVM transaction signing on Ledger and Trezor',
+						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/public_wallet/signer.rs#L642-L646,L675-L678',
+					},
+					{
+						label: 'Desktop signing for hardware-derived Tron accounts',
+						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/bins/wallet/src/root/public_account/list.rs#L1405-L1415',
+					},
+					{
+						label: 'USB access in the default and restricted Flatpak builds',
+						url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/docs/flatpak.md#L70-L72',
+					},
+				],
+				wallets: {
+					[HardwareWalletType.LEDGER]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.USB],
+					}),
+					[HardwareWalletType.TREZOR]: supported<SupportedHardwareWallet>({
+						connectionTypes: [HardwareWalletConnection.USB],
+					}),
+				},
+			},
 			keysHandling: null,
 			lightClient: {
 				ethereumL1: null,
@@ -168,6 +221,16 @@ export const railoxide: SoftwareWallet = {
 			},
 		},
 		walletCall: null,
+	},
+	overrides: {
+		attributes: {
+			ecosystem: {
+				hardwareWalletInteroperability: { note: hardwareSigningNote },
+			},
+			security: {
+				hardwareWalletSupport: { note: hardwareSigningNote },
+			},
+		},
 	},
 	variants: {
 		[Variant.DESKTOP]: true,

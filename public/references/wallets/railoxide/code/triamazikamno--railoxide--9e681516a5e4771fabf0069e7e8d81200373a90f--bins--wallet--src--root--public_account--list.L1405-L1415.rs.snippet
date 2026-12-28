@@ -1,0 +1,61 @@
+{
+	"highlightRanges": [
+		{
+			"first": 1405,
+			"last": 1415
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"impl WalletRoot {"
+			],
+			"startLine": 1211
+		},
+		{
+			"lines": [
+				"    fn render_public_account_row(",
+				"        &self,",
+				"        root: &Entity<Self>,",
+				"        account: &PublicAccountMetadata,",
+				"        first: bool,",
+				"        failed: bool,",
+				"        width: f32,",
+				"        window: &Window,",
+				"        cx: &App,",
+				"    ) -> impl IntoElement {"
+			],
+			"startLine": 1242
+		},
+		{
+			"lines": [
+				"        let source = match (account.source, account.derivation_index) {"
+			],
+			"startLine": 1394
+		},
+		{
+			"lines": [
+				"            }",
+				"            (source, _) => super::public_account_source_label(source).into(),",
+				"        };",
+				"        let source = tag(source, gpui::rgb(ui::theme::TEXT_MUTED).into());",
+				"        tags = if tron && account.source == PublicAccountSource::HardwareDerived {",
+				"            tags.child(",
+				"                div()",
+				"                    .id(SharedString::from(format!(\"public-source-{uuid}\")))",
+				"                    .flex_none()",
+				"                    .tooltip(|window, cx| {",
+				"                        gpui_component::tooltip::Tooltip::new(",
+				"                            \"Hardware-derived software custody: after device approval, the app \\",
+				"                             signs with a key it derives in memory.\",",
+				"                        )",
+				"                        .build(window, cx)",
+				"                    })",
+				"                    .child(source),",
+				"            )",
+				"        } else {"
+			],
+			"startLine": 1401
+		}
+	]
+}

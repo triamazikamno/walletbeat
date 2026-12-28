@@ -1,0 +1,71 @@
+{
+	"highlightRanges": [
+		{
+			"first": 642,
+			"last": 646
+		},
+		{
+			"first": 675,
+			"last": 678
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"async fn sign_hardware_public_transaction(",
+				"    descriptor: &HardwarePublicAccountDescriptor,",
+				"    hardware_session: &HardwareProfileSession,",
+				"    trezor_app_passphrase: Option<Zeroizing<String>>,",
+				"    trezor_pin_matrix_provider: Option<HardwareTrezorPinMatrixProvider>,",
+				"    expected_address: Address,",
+				"    tx: &dyn SignableTransaction<Signature>,",
+				"    request_control: Option<&crate::dapp_request::DappRequestControl>,",
+				") -> Result<(Signature, Option<Vec<u8>>)> {",
+				"    match descriptor.device_kind {",
+				"        crate::hardware::HardwareDeviceKind::Ledger => {"
+			],
+			"startLine": 615
+		},
+		{
+			"lines": [
+				"            let address = client"
+			],
+			"startLine": 636
+		},
+		{
+			"lines": [
+				"                .await",
+				"                .wrap_err(\"verify Ledger public account address\")?;",
+				"            ensure_hardware_public_address(expected_address, address)?;",
+				"            let client = client.with_request_control(request_control.cloned());",
+				"            let signature = client",
+				"                .sign_transaction_rlp(descriptor, &tx.encoded_for_signing())",
+				"                .await",
+				"                .wrap_err(\"sign public transaction on Ledger\")?;",
+				"            Ok((signature, None))",
+				"        }",
+				"        crate::hardware::HardwareDeviceKind::Trezor => {",
+				"            let mut client =",
+				"                crate::hardware::trezor::TrezorHardwareDerivationClient::connect_with_session("
+			],
+			"startLine": 638
+		},
+		{
+			"lines": [
+				"            ensure_hardware_public_address(expected_address, address)?;",
+				"            if let Some(control) = request_control {",
+				"                control.ensure_current()?;",
+				"            }",
+				"            let signature = client",
+				"                .sign_transaction(descriptor, tx)",
+				"                .wrap_err(\"sign public transaction on Trezor\")?;",
+				"            Ok((signature, trezor_session_id))",
+				"        }",
+				"    }",
+				"}",
+				""
+			],
+			"startLine": 671
+		}
+	]
+}

@@ -1,0 +1,30 @@
+{
+	"highlightRanges": [
+		{
+			"first": 146,
+			"last": 152
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"- [`Windows`](docs/build-wallet-windows.md)",
+				"",
+				"## Hardware Wallets",
+				"",
+				"Ledger and Trezor support is available behind the `hardware` feature:",
+				"",
+				"```bash",
+				"cargo run --bin wallet --features hardware",
+				"```",
+				"",
+				"Current hardware-wallet support is hardware-derived software custody, not native RAILGUN hardware signing. The desktop app asks the device to derive profile material, then uses derived wallet material in desktop memory to prepare and sign RAILGUN spends. Treat this as hardware-assisted recovery/authorization for a software wallet, not as a guarantee that private transaction signing remains inside the hardware device.",
+				"",
+				"## Privacy Model",
+				"",
+				"RailOxide is privacy-oriented, but metadata privacy depends on mode and infrastructure choices."
+			],
+			"startLine": 142
+		}
+	]
+}
